@@ -251,7 +251,7 @@ export default function Dashboard() {
           <input
             type="number"
             min="0"
-            placeholder="Min $"
+            placeholder="Min ₹"
             value={filters.minPrice}
             onChange={(e) =>
               setFilters({ ...filters, minPrice: e.target.value })
@@ -261,7 +261,7 @@ export default function Dashboard() {
           <input
             type="number"
             min="0"
-            placeholder="Max $"
+            placeholder="Max ₹"
             value={filters.maxPrice}
             onChange={(e) =>
               setFilters({ ...filters, maxPrice: e.target.value })
@@ -351,7 +351,7 @@ export default function Dashboard() {
                     </p>
                     <p>
                       <span className="font-medium text-slate-800">Price:</span>{" "}
-                      ${ev.ticketPrice} / ticket
+                      ₹{ev.ticketPrice} / ticket
                     </p>
                     <p>
                       <span className="font-medium text-slate-800">
@@ -450,7 +450,7 @@ export default function Dashboard() {
               <div className="p-3 bg-slate-50 rounded-lg flex justify-between text-sm font-semibold">
                 <span>Total Price:</span>
                 <span className="text-indigo-600">
-                  ${bookingEvent.ticketPrice * Number(ticketCount || 0)}
+                  ₹{bookingEvent.ticketPrice * Number(ticketCount || 0)}
                 </span>
               </div>
 
@@ -566,7 +566,7 @@ export default function Dashboard() {
               <div className="grid grid-cols-2 gap-3">
                 <div>
                   <label className="block text-xs font-medium text-slate-700 mb-1">
-                    Ticket Price ($)
+                    Ticket Price (₹)
                   </label>
                   <input
                     type="number"

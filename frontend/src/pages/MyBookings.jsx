@@ -96,7 +96,7 @@ export default function MyBookings() {
                       {b.tickets}
                     </span>
                     <span>
-                      <strong className="text-slate-700">Total Paid:</strong> $
+                      <strong className="text-slate-700">Total Paid:</strong> ₹
                       {b.totalPrice}
                     </span>
                     <span>

@@ -9,7 +9,7 @@ const generateToken = (user) => {
   });
 };
 
-const registerUser = async ({ name, email, password, role }) => {
+const registerUser = async ({ name, email, password }) => {
   const existingUser = await User.findOne({ email });
   if (existingUser) {
     const err = new Error("Email already registered");
@@ -17,12 +17,7 @@ const registerUser = async ({ name, email, password, role }) => {
     throw err;
   }
 
-  const user = await User.create({
-    name,
-    email,
-    password,
-    role: role === "admin" ? "admin" : "user",
-  });
+  const user = await User.create({ name, email, password, role: "user" });
   const token = generateToken(user);
 
   return {

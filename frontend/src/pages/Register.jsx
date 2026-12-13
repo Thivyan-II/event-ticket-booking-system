@@ -4,12 +4,7 @@ import api from "../api/axios";
 import { useAuth } from "../context/AuthContext";
 
 export default function Register() {
-  const [form, setForm] = useState({
-    name: "",
-    email: "",
-    password: "",
-    role: "user",
-  });
+  const [form, setForm] = useState({ name: "", email: "", password: "" });
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
   const { login } = useAuth();
@@ -37,7 +32,7 @@ export default function Register() {
           Create an account
         </h1>
         <p className="text-sm text-slate-500 mb-6">
-          Register as a User or Admin to get started.
+          Sign up to browse and book upcoming events.
         </p>
 
         {error && (
@@ -86,19 +81,6 @@ export default function Register() {
               className="w-full px-3.5 py-2.5 border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:outline-none"
               placeholder="At least 6 characters"
             />
-          </div>
-          <div>
-            <label className="block text-sm font-medium text-slate-700 mb-1">
-              Account Role
-            </label>
-            <select
-              value={form.role}
-              onChange={(e) => setForm({ ...form, role: e.target.value })}
-              className="w-full px-3.5 py-2.5 border border-slate-300 rounded-lg bg-white focus:ring-2 focus:ring-indigo-500 focus:outline-none"
-            >
-              <option value="user">User (Browse & Book)</option>
-              <option value="admin">Admin (Manage Events & Seats)</option>
-            </select>
           </div>
           <button
             type="submit"
